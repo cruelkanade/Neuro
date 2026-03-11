@@ -92,55 +92,6 @@ have been done with just websockets, but I was familiar with socket.io already. 
 shadcn-svelte, is available in its own repository, [kimjammer/neurofrontend](https://github.com/kimjammer/neurofrontend).
 
 
-## Installation
-
-This project is mostly a combining of many other repositories and projects. You are strongly encouraged to read the
-installation details of the architecturally significant repositories listed above.
-
-### Other Projects/Software
-
-Install [oobabooga/text-generation-webui](https://github.com/oobabooga/text-generation-webui), and download an LLM model
-to use. I used [LLAMA 3 8B Instruct EXL2 4.0bpw](https://huggingface.co/turboderp/Llama-3-8B-Instruct-exl2/tree/4.0bpw).
-
-Install Vtube Studio from Steam. I used the default Hiyori model.
-
-**Optional:** You may want to install a virtual audio cable like [this](https://vb-audio.com/Cable/) to feed the TTS
-output directly into Vtube Studio.
-
-With your twitch account, log into the developer portal and create a new application. Set the OAuth Redirect URL
-to `http://localhost:17563`. For more details, read the pyTwitchAPI library
-documentation [here](https://pytwitchapi.dev/en/stable/index.html#user-authentication).
-
-### This Project
-
-A virtual environment of some sort is recommended (Python 3.11 required); this project was developed with venv.
-
-First, install the CUDA 11.8 version of pytorch 2.2.2.
-`pip install torch==2.2.2 torchvision==0.17.2 torchaudio==2.2.2 --index-url https://download.pytorch.org/whl/cu118`
-
-Install requirements.txt.
-
-Use `pip list` to confirm that you still have the 2.2.2+cu118 version of torch and torchaudio still installed. If
-it got overridden, use the first command to install it again.
-
-DeepSpeed (For TTS) will need to be installed separately. I was using instructions
-from [AllTalkTTS](https://github.com/erew123/alltalk_tts?#-deepspeed-installation-options), and using their 
-[provided wheels](https://github.com/erew123/alltalk_tts/releases/tag/DeepSpeed-14.0).
-
-If you're having trouble with dependency conflicts, see pipfreeze.txt to see the exact versions I was using.
-
-Create an .env file using .env.example as reference. You need your Twitch app id and secret, along with your
-Huggingface token if you use a gated model (like Llama 3).
-
-Place a voice reference wav file in the voices directory. It should be 5~30 seconds long. For details see the RealtimeTTS
-repository.
-
-Find your desired microphone and speaker device numbers by running utils/listAudioDevices.py and note its numbers. 
-
-Configure constants.py. Make sure to configure every value marked as UNIQUE, these are specific to you and must 
-be changed or confirmed.
-
-
 ## Support
 
 Kind words & Ko-fi tips greatly appreciated! If you do/make something with Neuro I would 
