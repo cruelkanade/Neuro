@@ -1,7 +1,6 @@
 # Neuro v2
 
-The goal of this project was to recreate Neuro-Sama, but only running on local models on consumer hardware.
-The original version was also created in only 7 days, so it is not exactly very sophisticated.
+This project is based on the original Neuro-Sama local-replica effort, with deployment adjustments made to better support NVIDIA RTX 50-series GPUs.
 
 DEMO VIDEO: [Youtube VOD](https://youtu.be/bywM1gyAEM4?si=706o2oialxbPEUBD&t=1073)
 
@@ -19,17 +18,26 @@ DEMO VIDEO: [Youtube VOD](https://youtu.be/bywM1gyAEM4?si=706o2oialxbPEUBD&t=107
 automatically generated as the AI talks. (See memories/readme.md for details)
 - 🌟 Vision/Multimodality - Automatic screenshots and prompting of multimodal models. (See [Neuro-LLM-Server](https://github.com/kimjammer/Neuro-LLM-Server))
 
+
+## Requirements
+
+This project was developed on:
+
+CPU: 13th Gen Intel(R) Core(TM) i9-13900HX
+
+RAM: 32GB DDR5
+
+GPU: Nvidia GeForce RTX 5070 Ti (12GB VRAM)
+
+Environment: Windows 10, Python 3.11.9, Pytorch 2.2.2, CUDA 12.4
+
+
+
 ## Architecture
 
 ### LLM
 
-I used [oobabooga/text-generation-webui](https://github.com/oobabooga/text-generation-webui)
-running [LLAMA 3 8B Instruct EXL2 4.0bpw](https://huggingface.co/turboderp/Llama-3-8B-Instruct-exl2/tree/4.0bpw) on the
-ExLlamav2_HF loader with cache_8bit turned on. The openai api extension must be turned on, as this is how we interact
-with the LLM. text-generation-webui and the LLM must be installed and started separately.
-
-Alternatively, you can load any other model into text-generation-webui or modify constants.py to point to any other
-openapi compatible endpoint. Note that this project uses some parameters not available on the official OpenAI API.
+For RTX 50-series GPUs, using text-generation-webui can involve additional compilation steps. On Windows, that setup can be cumbersome and unreliable, so this version uses LM Studio to run Qwen2.5-7B-Instruct-1M-GGUF instead. The model is served locally through LM Studio's OpenAI-compatible API, which the project uses to communicate with the LLM. LM Studio and the model must therefore be installed and started separately before running this project. In principle, other OpenAI-compatible local inference backends can also be used. If needed, constants.py can be modified to point to a different compatible endpoint.
 
 ### Multimodal LLM
 
@@ -47,10 +55,7 @@ transcription ends almost immediately after speech ends. It is configured to use
 
 ### TTS
 
-This project also uses [KoljaB/RealtimeTTS](https://github.com/KoljaB/RealtimeTTS). It is configured to use CoquiTTS
-with the XTTSv2 model. If you like, you can fine tune a XTTSv2 Model with
-the [erew/alltalk_tts](https://github.com/erew123/alltalk_tts) repository. This also streams the audio out as it is
-generated, so we don't need to wait for transcription to fully finish before starting playback.
+This project also uses [KoljaB/RealtimeTTS](https://github.com/KoljaB/RealtimeTTS). In this version, CoquiTTS with XTTSv2 has been replaced with a cloud-based `edge_tts` pipeline, since XTTSv2 was not ideal for this deployment setup on RTX 50-series GPUs. Using `edge_tts` provides a more stable and consistent speech output experience, while still allowing audio to be generated and played back continuously.
 
 ### Vtuber model control
 
@@ -89,20 +94,6 @@ output, etc), and sometimes the client needs to send data to the server (blackli
 have been done with just websockets, but I was familiar with socket.io already. The frontend, written on sveltekit using
 shadcn-svelte, is available in its own repository, [kimjammer/neurofrontend](https://github.com/kimjammer/neurofrontend).
 
-## Requirements
-
-To fully recreate the author's exact setup, an Nvidia GPU with at least 12GB of VRAM is required. However, by altering
-which LLM you run and the configurations of the TTS and STT, you may be able to run it on other hardware.
-
-This project was developed on:
-
-CPU: AMD Ryzen 7 7800X3D
-
-RAM: 32GB DDR5
-
-GPU: Nvidia GeForce RTX 4070 (12GB VRAM)
-
-Environment: Windows 11, Python 3.11.9, Pytorch 2.2.2, CUDA 11.8
 
 ## Installation
 
