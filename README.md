@@ -6,7 +6,6 @@ DEMO VIDEO: [Youtube VOD](https://youtu.be/bywM1gyAEM4?si=706o2oialxbPEUBD&t=107
 
 ![Screenshot of demo stream](./images/stream.png)
 
-
 ## Features
 - Realtime STT for natural voice input
 - Realtime TTS for natural voice output
@@ -17,7 +16,6 @@ DEMO VIDEO: [Youtube VOD](https://youtu.be/bywM1gyAEM4?si=706o2oialxbPEUBD&t=107
 - 🌟 Memory/RAG - Long-term (persists across restarts) memories can be manually added, but they will also be 
 automatically generated as the AI talks. (See memories/readme.md for details)
 - 🌟 Vision/Multimodality - Automatic screenshots and prompting of multimodal models. (See [Neuro-LLM-Server](https://github.com/kimjammer/Neuro-LLM-Server))
-
 
 ## Requirements
 
@@ -30,7 +28,6 @@ RAM: 32GB DDR5
 GPU: Nvidia GeForce RTX 5070 Ti (12GB VRAM)
 
 Environment: Windows 10, Python 3.11.9, Pytorch 2.2.2, CUDA 12.4
-
 
 
 ## Architecture
@@ -143,22 +140,6 @@ Find your desired microphone and speaker device numbers by running utils/listAud
 Configure constants.py. Make sure to configure every value marked as UNIQUE, these are specific to you and must 
 be changed or confirmed.
 
-## Running
-
-Start text-generation-webui. Go to the Session tab and enable the openai extension (and follow instructions to actually
-apply the extension). Go to the Model tab and load the model.
-
-In this folder, activate your environment (if you have one) and run `python main.py`. A twitch authentication page will
-appear - allow (or not I guess). At this point, the TTS and STT models will begin to load and will take a second. When
-the "SYSTEM READY" message is printed, this project is fully up and running, and you can talk to the AI and hear its
-responses.
-
-Open Vtube Studio and if you have your TTS outputting to a virtual audio cable, select the virtual audio cable output as
-the microphone, and link the mouth open parameter to the microphone volume parameter. If you have a model with lip sync
-support, you can also set that up instead.
-
-In OBS (or other streaming software), receive your Vtube Studio feed (on Windows Spout2 is recommended by Vtube Studio),
-and go live!
 
 ## Support
 
